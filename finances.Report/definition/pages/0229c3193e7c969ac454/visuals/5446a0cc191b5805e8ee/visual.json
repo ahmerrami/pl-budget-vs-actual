@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "5446a0cc191b5805e8ee",
   "position": {
-    "x": 9.6,
-    "y": 0,
+    "x": 914.4,
+    "y": 19.2,
     "z": 2001,
-    "height": 176,
-    "width": 281.6,
+    "height": 127.19999999999999,
+    "width": 280.8,
     "tabOrder": 2001
   },
   "visual": {
@@ -54,7 +54,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "30D"
                 }
               }
             },
@@ -114,7 +114,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2024L"
+                                "Value": "2023L"
                               }
                             }
                           ]
@@ -128,6 +128,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Year",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

@@ -193,7 +193,7 @@ table _Mesures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Gross Margin % variance' = [Gross Margin % actual] - [Gross Margin % budget]
+	measure 'Gross Margin % variance' = ROUND([Gross Margin % actual] - [Gross Margin % budget],3)
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 04 - Variance
 		lineageTag: 5d22bcbd-0b1f-4311-a0fd-5366e26ed767
