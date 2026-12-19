@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "264a8897760c0b410207",
+  "position": {
+    "x": 1331.6923076923076,
+    "y": 598.15384615384619,
+    "z": 2014,
+    "height": 460.30769230769232,
+    "width": 519.38461538461536,
+    "tabOrder": 2014
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Department"
+                    }
+                  },
+                  "Property": "Department"
+                }
+              },
+              "queryRef": "Dim_Department.Department",
+              "nativeQueryRef": "Department",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Net Profit budget"
+                }
+              },
+              "queryRef": "_Mesures.Net Profit budget",
+              "nativeQueryRef": "Net Profit budget"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Net Profit actual"
+                }
+              },
+              "queryRef": "_Mesures.Net Profit actual",
+              "nativeQueryRef": "Net Profit actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Net Profit variance"
+                }
+              },
+              "queryRef": "_Mesures.Net Profit variance",
+              "nativeQueryRef": "Net Profit variance"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

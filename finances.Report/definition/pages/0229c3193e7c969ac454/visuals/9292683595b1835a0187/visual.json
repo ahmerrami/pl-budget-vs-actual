@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "9292683595b1835a0187",
+  "position": {
+    "x": 728.61538461538464,
+    "y": 598.15384615384619,
+    "z": 2013,
+    "height": 460.30769230769232,
+    "width": 541.53846153846155,
+    "tabOrder": 2013
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Chart_of_Accounts"
+                    }
+                  },
+                  "Property": "Account_Name"
+                }
+              },
+              "queryRef": "Chart_of_Accounts.Account_Name",
+              "nativeQueryRef": "Account_Name",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "OpEx budget"
+                }
+              },
+              "queryRef": "_Mesures.OpEx budget",
+              "nativeQueryRef": "OpEx budget"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "OpEx actual"
+                }
+              },
+              "queryRef": "_Mesures.OpEx actual",
+              "nativeQueryRef": "OpEx actual"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "OpEx budget"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

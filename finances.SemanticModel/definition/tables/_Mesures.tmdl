@@ -3,139 +3,232 @@ table _Mesures
 
 	measure 'Total Actual' = SUM ( GL_Actuals[Amount] )
 		formatString: #,0
+		displayFolder: 01 - Base
 		lineageTag: d1f80e12-93ad-4149-ba63-c10b3d8895f6
 
 	measure 'Total Budget' = SUMX(Budget, Budget[Budget_Amount]*RELATED('Chart_of_Accounts'[sign]))
 		formatString: #,0
+		displayFolder: 01 - Base
 		lineageTag: f434ada8-e06e-4541-8be8-46ce1aff996d
 
 	measure 'Variance Value' = [Total Actual] - [Total Budget]
-		formatString: #,0
+		formatString: +#,0;-#,0;0
+		displayFolder: 04 - Variance
 		lineageTag: af4f88d6-346f-40e1-a9a6-b1cb4abc014e
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Revenue actual' = CALCULATE ( [Total Actual], Chart_of_Accounts[Category] = "Revenue" )
 		formatString: #,0
+		displayFolder: 02 - P&L actual
 		lineageTag: 5f55a25c-e467-41d6-8c33-5a4f89c4a54b
 
 	measure 'COGS budget' = abs(CALCULATE([Total Budget],Chart_of_Accounts[Category]="COGS"))
 		formatString: #,0
+		displayFolder: 03 - P&L budget
 		lineageTag: 57229ae5-b0bd-4fba-aaf9-d455147aa6a0
 
 	measure 'COGS actual' = abs(CALCULATE([Total Actual],Chart_of_Accounts[Category]="COGS"))
 		formatString: #,0
+		displayFolder: 02 - P&L actual
 		lineageTag: 20ad17b8-5390-427b-91c2-c51e1cdb2636
 
 	measure 'Revenue budget' = CALCULATE ( [Total Budget], Chart_of_Accounts[Category] = "Revenue" )
 		formatString: #,0
+		displayFolder: 03 - P&L budget
 		lineageTag: 2bc60540-0f79-44b3-8984-7e9d79d240ee
 
 	measure 'OpEx actual' = abs(CALCULATE([Total Actual],Chart_of_Accounts[Category]="OpEx"))
 		formatString: #,0
+		displayFolder: 02 - P&L actual
 		lineageTag: 4f18d538-5ce0-4330-96bf-38943a36d254
 
 	measure 'OpEx budget' = abs(CALCULATE([Total Budget],Chart_of_Accounts[Category]="OpEx"))
 		formatString: #,0
+		displayFolder: 03 - P&L budget
 		lineageTag: a6d75b86-20b8-4261-bc25-3739e9f59f2c
 
 	measure 'Gross Margin actual' = [Revenue actual]-[COGS actual]
 		formatString: #,0
+		displayFolder: 02 - P&L actual
 		lineageTag: b624970c-7645-4ffa-9e86-965c5b172f2c
 
 	measure 'Gross Margin budget' = [Revenue budget]-[COGS budget]
 		formatString: #,0
+		displayFolder: 03 - P&L budget
 		lineageTag: daedddd0-9f6c-41bc-9c15-60e4a5e089a4
 
 	measure 'Net Profit actual' = [Revenue actual]-[COGS actual]-[OpEx actual]
 		formatString: #,0
+		displayFolder: 02 - P&L actual
 		lineageTag: 518f5162-9ef2-4e4d-8ba2-f4fa1df353bb
 
 	measure 'Net Profit budget' = [Revenue budget]-[COGS budget]-[OpEx budget]
 		formatString: #,0
+		displayFolder: 03 - P&L budget
 		lineageTag: a50a2349-b28d-4f87-b629-2d9d1cb199a7
 
 	measure 'Gross Margin % actual' = DIVIDE([Gross Margin actual],[Revenue actual])
 		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 - P&L actual
 		lineageTag: 92edecf0-e1d0-4469-8980-8eeab1f895de
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Gross Margin % budget' = DIVIDE([Gross Margin budget],[Revenue budget])
 		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 03 - P&L budget
 		lineageTag: 1e194881-4e1e-4dcc-84c5-52105379237c
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Net Profit % actual' = DIVIDE([Net Profit actual],[Revenue actual])
 		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 - P&L actual
 		lineageTag: 2411d0a3-733d-4bec-864c-57087d462d65
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Net Profit % budget' = DIVIDE([Net Profit budget],[Revenue budget])
 		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 03 - P&L budget
 		lineageTag: 60ce0277-67ca-4c36-aa33-da35013c92ca
 
+		annotation PBI_FormatHint = {"isCustom":true}
+
 	measure 'Variance %' = DIVIDE([Variance Value],abs([Total Budget]))
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04 - Variance
 		lineageTag: ae3b9957-6a62-411e-8a90-b918b5c02080
 
+		annotation PBI_FormatHint = {"isCustom":true}
+
 	measure 'Revenue variance' = [Revenue actual]-[Revenue budget]
+		formatString: +#,0;-#,0;0
+		displayFolder: 04 - Variance
 		lineageTag: 52948970-b70c-4880-8790-eed25151471b
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Gross Margin variance' = [Gross Margin actual]-[Gross Margin budget]
+		formatString: +#,0;-#,0;0
+		displayFolder: 04 - Variance
 		lineageTag: cb333120-0e17-4f28-ad8a-e17eaf6b767c
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Net Profit variance' = [Net Profit actual]-[Net Profit budget]
+		formatString: +#,0;-#,0;0
+		displayFolder: 04 - Variance
 		lineageTag: 4f23af68-d62a-485b-bf60-2cf584b3af19
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'COGS variance' = [COGS budget]-[COGS actual]
+		formatString: " +#,0;-#,0;0"
+		displayFolder: 04 - Variance
 		lineageTag: 50a2e175-1ce0-440d-8005-3411dce7cdf6
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'OpEx variance' = [OpEx budget]-[OpEx actual]
+		formatString: +#,0;-#,0;0
+		displayFolder: 04 - Variance
 		lineageTag: 6a5cb02b-8e9a-4214-9041-d5ec6a77e6d0
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Revenue YTD actual' = TOTALYTD ( [Revenue actual], Dim_Date[Date] )
+		formatString: #,0
+		displayFolder: 05 - Time Intelligence
 		lineageTag: 69b73ab1-1413-44de-a957-3e22e0ba0e4d
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Revenue YTD budget' = TOTALYTD ( [Revenue budget], Dim_Date[Date] )
+		formatString: #,0
+		displayFolder: 05 - Time Intelligence
 		lineageTag: 6bc72a35-27d1-4731-8ded-daeee33085e9
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Revenue YTD variance' = [Revenue actual]-[Revenue budget]
+	measure 'Revenue YTD variance' = [Revenue YTD actual]-[Revenue YTD budget]
+		formatString: +#,0;-#,0;0
+		displayFolder: 05 - Time Intelligence
 		lineageTag: 7ac58a1d-a71c-4a3d-b19d-a53b38c93276
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Revenue PM' =
 			
 			CALCULATE ( [Revenue actual], DATEADD ( Dim_Date[Date], -1, MONTH ) )
 		formatString: #,0
+		displayFolder: 05 - Time Intelligence
 		lineageTag: 6c0ced4e-f6ad-48a2-bf29-aa3521e2b257
 
 	measure 'Revenue MoM %' =
 			
 			DIVIDE ( [Revenue actual] - [Revenue PM], [Revenue PM] )
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 05 - Time Intelligence
 		lineageTag: 4d26867f-0918-4bde-a6e2-13413dd2bc45
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Revenue PY' =
 			
 			CALCULATE ( [Revenue actual], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )
 		formatString: #,0
+		displayFolder: 05 - Time Intelligence
 		lineageTag: 6b2fcf5f-b5e6-4c87-b201-38d3ad94aafa
 
 	measure 'Revenue YoY %' =
 			
 			DIVIDE ( [Revenue actual] - [Revenue PY], [Revenue PY] )
-		formatString: 0.0%;-0.0%;0.0%
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 05 - Time Intelligence
 		lineageTag: 2f330a28-3c33-4c35-98db-6112519a2c7e
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Check Variance' = [Variance Value] - [Net Profit variance]
+		isHidden
+		lineageTag: 93c993ef-60a2-4e6a-bc22-1dba175f645b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Margin % variance' = [Gross Margin % actual] - [Gross Margin % budget]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 04 - Variance
+		lineageTag: 5d22bcbd-0b1f-4311-a0fd-5366e26ed767
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Color Revenue variance' =
+			
+			IF ( [Revenue variance] >= 0, "#2E7D32", "#C62828" )
+		displayFolder: 06 - Formatting
+		lineageTag: eb376b1a-9462-405f-9338-17cd0a44eb78
+
+	measure 'Color Gross Margin variance' =
+			
+			IF ( [Gross Margin % variance] >= 0, "#2E7D32", "#C62828" )
+		displayFolder: 06 - Formatting
+		lineageTag: 4bdc39f6-b100-486f-bbdf-d826e4815731
+
+	measure 'Color OpEx variance' =
+			
+			IF ( [OpEx variance] >= 0, "#2E7D32", "#C62828" )
+		displayFolder: 06 - Formatting
+		lineageTag: a4e8fce9-da28-4281-bfc7-02f0fa483bb6
+
+	measure 'Color Net Profit variance' =
+			
+			IF ( [Net Profit variance] >= 0, "#2E7D32", "#C62828" )
+		displayFolder: 06 - Formatting
+		lineageTag: 67427ac3-15c3-4654-9672-4965b5df8788
+
+	measure 'Color Variance' =
+			
+			IF ( [Variance Value] >= 0, "#2E7D32", "#C62828" )
+		displayFolder: 06 - Formatting
+		lineageTag: e8daee94-1467-40a0-852f-728e6432663a
 
 	column _
 		formatString: 0

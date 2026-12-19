@@ -31,6 +31,9 @@ table Chart_of_Accounts
 		lineageTag: ee176ac9-07f0-4f58-b49f-8f1349263c21
 		summarizeBy: none
 		sourceColumn: P&L_Group
+		sortByColumn: P&L_Order
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -40,6 +43,13 @@ table Chart_of_Accounts
 		lineageTag: 9b924fce-4c10-48fe-8f76-055bd7a0b56f
 		summarizeBy: sum
 		sourceColumn: Sign
+
+		annotation SummarizationSetBy = Automatic
+
+	column P&L_Order = SWITCH ( [Category], "Revenue", 1, "COGS", 2, "OpEx", 3, 9 )
+		formatString: 0
+		lineageTag: df05e507-15e7-47be-a476-669f1280277c
+		summarizeBy: sum
 
 		annotation SummarizationSetBy = Automatic
 
