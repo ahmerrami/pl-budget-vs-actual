@@ -1,0 +1,59 @@
+table Chart_of_Accounts
+	lineageTag: e599cd53-5c87-47d2-b3e3-279a473989fe
+
+	column Account_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ffec76e-204a-4829-97bc-6535dd69e97d
+		summarizeBy: none
+		sourceColumn: Account_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account_Name
+		dataType: string
+		lineageTag: f7f38c4c-5189-40ef-81e4-d195ce9afa55
+		summarizeBy: none
+		sourceColumn: Account_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 85695d3d-af19-4187-b278-e72e662835a2
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column P&L_Group
+		dataType: string
+		lineageTag: ee176ac9-07f0-4f58-b49f-8f1349263c21
+		summarizeBy: none
+		sourceColumn: P&L_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sign
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b924fce-4c10-48fe-8f76-055bd7a0b56f
+		summarizeBy: sum
+		sourceColumn: Sign
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Chart_of_Accounts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Lenovo\Documents\projets\pl-budget-vs-actual\data\Chart_of_Accounts.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Account_ID", Int64.Type}, {"Account_Name", type text}, {"Category", type text}, {"P&L_Group", type text}, {"Sign", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

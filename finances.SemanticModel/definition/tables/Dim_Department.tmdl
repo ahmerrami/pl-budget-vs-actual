@@ -1,0 +1,24 @@
+table Dim_Department
+	lineageTag: c876ad4d-c92a-4662-92f8-0d7b67c7739d
+
+	column Department
+		lineageTag: 4340fd18-ff6b-4243-8863-244cdb3ebcf6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Department]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Department = calculated
+		mode: import
+		source =
+				
+				DISTINCT (
+				    UNION (
+				        SELECTCOLUMNS ( GL_Actuals, "Department", GL_Actuals[Department] ),
+				        SELECTCOLUMNS ( Budget, "Department", Budget[Department] )
+				    )
+				)
+
+	annotation PBI_Id = 6570825cd4d247ccb6be699150238b8c
+

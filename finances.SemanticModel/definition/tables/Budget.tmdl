@@ -1,0 +1,73 @@
+table Budget
+	lineageTag: 2306fe68-474e-4f4c-a31c-b982f5589e9b
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 463f9388-5d4e-48d2-b501-57e5c26f70e6
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e52ffa8-549c-49cf-8e4e-47bb80660bb7
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2535f387-9187-4989-9189-765017e24761
+		summarizeBy: none
+		sourceColumn: Account_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: e84509f9-3d59-44f3-81c5-a3e0e755a907
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget_Amount
+		dataType: double
+		lineageTag: 15605550-2f76-4bab-8778-3d02a0d2be2a
+		summarizeBy: sum
+		sourceColumn: Budget_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 065e036c-a625-49cd-85b0-02b57aa910f2
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Budget = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Lenovo\Documents\projets\pl-budget-vs-actual\data\Budget.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Year", Int64.Type}, {"Month", Int64.Type}, {"Account_ID", Int64.Type}, {"Department", type text}, {"Budget_Amount", type number}, {"Date", type date}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

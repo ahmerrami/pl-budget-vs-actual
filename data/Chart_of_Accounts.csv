@@ -1,0 +1,10 @@
+Account_ID,Account_Name,Category,P&L_Group,Sign
+4000,Product Revenue,Revenue,Revenue,1
+4010,Service Revenue,Revenue,Revenue,1
+5000,Cost of Goods Sold,COGS,COGS,-1
+5010,Direct Labor,COGS,COGS,-1
+6000,Salaries & Wages,OpEx,Operating Expenses,-1
+6010,Marketing Spend,OpEx,Operating Expenses,-1
+6020,Software & Licenses,OpEx,Operating Expenses,-1
+6030,Rent & Utilities,OpEx,Operating Expenses,-1
+6040,Travel & Entertainment,OpEx,Operating Expenses,-1

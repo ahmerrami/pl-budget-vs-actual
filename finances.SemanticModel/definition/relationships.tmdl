@@ -1,0 +1,24 @@
+relationship AutoDetected_1a02ae11-ca77-4221-9608-e539036ba750
+	fromColumn: Budget.Account_ID
+	toColumn: Chart_of_Accounts.Account_ID
+
+relationship AutoDetected_ab1e4d4e-0bcc-4fbb-ac44-556b80180843
+	fromColumn: GL_Actuals.Account_ID
+	toColumn: Chart_of_Accounts.Account_ID
+
+relationship 15ed9b9f-91a9-e006-fa64-8d20debde7f7
+	fromColumn: Budget.Date
+	toColumn: Dim_Date.Date
+
+relationship 308513f2-869d-f767-4566-42fae34a94c1
+	fromColumn: GL_Actuals.Date
+	toColumn: Dim_Date.Date
+
+relationship c8753d33-7dd6-e6cb-8599-83954e2c3ebb
+	fromColumn: Budget.Department
+	toColumn: Dim_Department.Department
+
+relationship 14f02f58-12f6-75a6-1fc6-c4119da4c023
+	fromColumn: GL_Actuals.Department
+	toColumn: Dim_Department.Department
+

@@ -1,0 +1,24 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Chart_of_Accounts","Budget","GL_Actuals"]
+
+ref table Chart_of_Accounts
+ref table Budget
+ref table GL_Actuals
+ref table Dim_Date
+ref table Dim_Department
+ref table _Mesures
+
+ref cultureInfo fr-FR
+

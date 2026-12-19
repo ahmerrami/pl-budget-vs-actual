@@ -1,0 +1,82 @@
+table Dim_Date
+	lineageTag: 045c3f89-47db-4dc7-b379-54a78fb9b708
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 20d53ded-1508-4413-8729-db3fc44c3cf5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 27a4db86-bd0b-4cd0-8eaa-d049a21bd929
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: d3c8d04e-a749-4545-9613-4738ed88e9cd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Name'
+		lineageTag: 9e2a32cf-2988-489b-af43-67c4ff9ca829
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short'
+		lineageTag: 5269c334-4eb6-4236-83e8-49c3aff819db
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Short]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: a4d3462a-2aae-42ec-8fab-50d007a7b103
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month
+		lineageTag: dc9537a7-f110-4df2-80c7-b4336fc1f3b3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year-Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2024, 12, 31 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month Name", FORMAT ( [Date], "mmmm" ),
+				    "Month Short", FORMAT ( [Date], "mmm" ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "Year-Month", FORMAT ( [Date], "yyyy-MM" )
+				)
+
+	annotation PBI_Id = 6759823f2cb14768b0a587aafcedb197
+

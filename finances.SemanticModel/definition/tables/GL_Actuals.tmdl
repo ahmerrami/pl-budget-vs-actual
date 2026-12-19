@@ -1,0 +1,63 @@
+table GL_Actuals
+	lineageTag: e9307541-13b3-4242-849f-f7886bc83bbe
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8925f36f-2a2b-4f12-9767-3543a74d7d13
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Account_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: ab8c37ad-5d1d-48d7-bef5-ac24fbd2415e
+		summarizeBy: none
+		sourceColumn: Account_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 637f4d6f-d4e5-432d-9447-6fa2237ac545
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: c103b9dc-f4a0-462f-8e24-cec9acde86fd
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Transaction_Type
+		dataType: string
+		lineageTag: 52351d1d-4dce-4397-be89-bae3b0207bf1
+		summarizeBy: none
+		sourceColumn: Transaction_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition GL_Actuals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Lenovo\Documents\projets\pl-budget-vs-actual\data\GL_Actuals.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Date", type date}, {"Account_ID", Int64.Type}, {"Department", type text}, {"Amount", type number}, {"Transaction_Type", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
