@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
-  "name": "67dc328dc4681703c4bd",
+  "name": "8bee63e4c2090d9e61ea",
   "position": {
-    "x": 9.6,
-    "y": 0,
-    "z": 0,
-    "height": 176,
-    "width": 281.6,
-    "tabOrder": 0
+    "x": 1545.6,
+    "y": 19.2,
+    "z": 1000,
+    "height": 127.19999999999999,
+    "width": 280.8,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dim_Date"
+                      "Entity": "Dim_Department"
                     }
                   },
-                  "Property": "Year"
+                  "Property": "Department"
                 }
               },
-              "queryRef": "Dim_Date.Year",
-              "nativeQueryRef": "Year",
+              "queryRef": "Dim_Department.Department",
+              "nativeQueryRef": "Department",
               "active": true
             }
           ]
@@ -54,7 +54,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "30D"
                 }
               }
             },
@@ -80,7 +80,17 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Department",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

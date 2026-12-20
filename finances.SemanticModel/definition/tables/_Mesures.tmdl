@@ -157,7 +157,10 @@ table _Mesures
 
 	measure 'Revenue PM' =
 			
-			CALCULATE ( [Revenue actual], DATEADD ( Dim_Date[Date], -1, MONTH ) )
+			IF (
+			    HASONEVALUE ( Dim_Date[Year-Month] ),
+			    CALCULATE ( [Revenue actual], DATEADD ( Dim_Date[Date], -1, MONTH ) )
+			)
 		formatString: #,0
 		displayFolder: 05 - Time Intelligence
 		lineageTag: 6c0ced4e-f6ad-48a2-bf29-aa3521e2b257
@@ -173,7 +176,10 @@ table _Mesures
 
 	measure 'Revenue PY' =
 			
-			CALCULATE ( [Revenue actual], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )
+			IF (
+			    HASONEVALUE ( Dim_Date[Year] ),
+			    CALCULATE ( [Revenue actual], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )
+			)
 		formatString: #,0
 		displayFolder: 05 - Time Intelligence
 		lineageTag: 6b2fcf5f-b5e6-4c87-b201-38d3ad94aafa
@@ -229,6 +235,36 @@ table _Mesures
 			IF ( [Variance Value] >= 0, "#2E7D32", "#C62828" )
 		displayFolder: 06 - Formatting
 		lineageTag: e8daee94-1467-40a0-852f-728e6432663a
+
+	measure 'COGS YTD actual' = TOTALYTD ( [COGS actual], Dim_Date[Date] )
+		formatString: #,0
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 6eebbc72-6009-471a-bedf-afdad0497688
+
+	measure 'OpEx YTD actual' = TOTALYTD ( [OpEx actual], Dim_Date[Date] )
+		formatString: #,0
+		displayFolder: 05 - Time Intelligence
+		lineageTag: a5cca029-7662-415f-913c-f1163ca5fb2a
+
+	measure 'Net Profit YTD actual' = [Revenue YTD actual] - [COGS YTD actual] - [OpEx YTD actual]
+		formatString: #,0
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 14a39bef-9a65-4c2f-9da6-01bddbcf555f
+
+	measure 'COGS YTD budget' = TOTALYTD ( [COGS budget], Dim_Date[Date] )
+		formatString: #,0
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 694f6ac1-c6b0-4511-ba53-e5d37b13c6e0
+
+	measure 'OpEx YTD budget' = TOTALYTD ( [OpEx budget], Dim_Date[Date] )
+		formatString: #,0
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 014ca5dc-c44b-4fcf-83d5-308ab7d4f5c8
+
+	measure 'Net Profit YTD budget' = [Revenue YTD budget] - [COGS YTD budget] - [OpEx YTD budget]
+		formatString: #,0
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 895a6999-b109-434e-a0fa-51dce1fc3d75
 
 	column _
 		formatString: 0

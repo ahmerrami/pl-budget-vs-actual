@@ -61,6 +61,14 @@ table Dim_Date
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year-Month]
+		sortByColumn: 'YearMonth Key'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'YearMonth Key' = YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+		formatString: 0
+		lineageTag: 62707edc-d151-4923-a475-30dd50e2011f
+		summarizeBy: sum
 
 		annotation SummarizationSetBy = Automatic
 
